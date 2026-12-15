@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  ::selection { background: #D4FF3A; color: #15120F; }
+  h1, h2, h3, h4 { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; letter-spacing: -0.02em; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition-all duration-200 active:translate-y-px focus:outline-none focus-visible:ring-4 focus-visible:ring-ember/40;
+  }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-ember; }
+  .btn-ember { @apply btn bg-ember text-ink border-2 border-ink shadow-block-sm hover:shadow-block hover:-translate-x-0.5 hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border-2 border-ink hover:bg-ink hover:text-paper; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-ink/15 px-3 py-1.5 text-sm font-medium transition hover:border-ink;
+  }
+  .chip-active { @apply bg-ink text-paper border-ink; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide; }
+  .label-mono { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+  .card { @apply rounded-3xl border-2 border-ink bg-white; }
+  .input {
+    @apply w-full rounded-xl border-2 border-ink/15 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-ink;
+  }
+  .section { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+}
+
+/* Fondo con líneas de capa */
+.layer-bg {
+  background-image: repeating-linear-gradient(0deg, rgba(21, 18, 15, 0.05) 0 1px, transparent 1px 7px);
+}
+.layer-bg-dark {
+  background-image: repeating-linear-gradient(0deg, rgba(243, 239, 230, 0.06) 0 1px, transparent 1px 7px);
+}
+
+input[type='range'] { accent-color: #FF4D1C; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
